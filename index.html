@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Silhouette Vision</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins',sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(120deg,#f6f9fc,#eef2f7);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+            z-index: 999;
+        }
+
+            nav.scrolled {
+                background: white;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+        /* LOGO */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+            .logo svg {
+                width: 35px;
+            }
+
+        /* NAV LINKS */
+
+        nav ul {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+            nav ul li a {
+                text-decoration: none;
+                color: #333;
+                font-weight: 500;
+                position: relative;
+            }
+
+                nav ul li a::after {
+                    content: '';
+                    position: absolute;
+                    height: 2px;
+                    width: 0;
+                    left: 0;
+                    bottom: -5px;
+                    background: #ff7a18;
+                    transition: 0.4s;
+                }
+
+                nav ul li a:hover::after {
+                    width: 100%;
+                }
+
+        /* HERO */
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)), url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+            .hero h1 {
+                font-size: 60px;
+            }
+
+        #typing {
+            border-right: 3px solid white;
+            padding-right: 5px;
+        }
+
+        /* FLOATING CIRCLES */
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .circle1 {
+            width: 80px;
+            height: 80px;
+            top: 25%;
+            left: 10%;
+        }
+
+        .circle2 {
+            width: 120px;
+            height: 120px;
+            bottom: 20%;
+            right: 10%;
+            animation-duration: 14s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-30px)
+            }
+
+            100% {
+                transform: translateY(0)
+            }
+        }
+
+        /* SECTION */
+
+        section {
+            padding: 100px 8%;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+            .about img {
+                width: 50%;
+                max-width: 500px;
+                border-radius: 15px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            }
+
+            .about p {
+                width: 50%;
+                font-size: 18px;
+                line-height: 1.9;
+            }
+
+        /* GALLERY */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: 0.4s;
+        }
+
+            .card:hover {
+                transform: translateY(-10px);
+            }
+
+            .card img {
+                width: 100%;
+                height: 230px;
+                object-fit: cover;
+                cursor: pointer;
+            }
+
+        .card-content {
+            padding: 18px;
+        }
+
+            .card-content h3 {
+                margin-bottom: 8px;
+            }
+
+            .card-content p {
+                font-size: 14px;
+                color: #666;
+            }
+
+        /* CONTACT */
+
+        .contact {
+            max-width: 600px;
+            margin: auto;
+            text-align: center;
+        }
+
+            .contact form {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .contact input,
+            .contact textarea {
+                padding: 12px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                font-size: 16px;
+            }
+
+            .contact button {
+                padding: 12px;
+                border: none;
+                background: #ff7a18;
+                color: white;
+                font-size: 16px;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+                .contact button:hover {
+                    background: #e56710;
+                }
+
+        /* LIGHTBOX */
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+            .lightbox img {
+                max-width: 90%;
+                max-height: 90%;
+            }
+
+        /* SCROLL ANIMATION */
+
+        .hidden {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav id="navbar">
+
+        <div class="logo">
+
+            <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#ff7a18" />
+                <path d="M30 65 L50 30 L70 65 Z" fill="white" />
+            </svg>
+
+            Silhouette Vision
+
+        </div>
+
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            
+        </ul>
+
+    </nav>
+
+    <div class="hero">
+
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+
+        <h1 id="typing"></h1>
+
+        <p>Smartphone Silhouette Photography Portfolio</p>
+
+    </div>
+
+    <section id="about" class="hidden">
+
+        <h2 class="title">About My Photography</h2>
+
+        <div class="about">
+
+            <img src="images/sillhoute.jpg">
+
+            <p>
+                Silhouette photography captures the outline of a subject against a bright background.
+                This portfolio shows silhouette photos taken using a smartphone camera during sunrise
+                and sunset to highlight shapes and dramatic lighting.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section id="gallery" class="hidden">
+
+        <h2 class="title">My Silhouette Collection</h2>
+
+        <div class="gallery">
+
+            <!-- PHOTO 1 -->
+            <div class="card">
+                <img src="images/photo 1.jpeg" onclick="openLightbox(this.src)">
+                <div class="card-content">
+                    <h3>Silhouette Photo 1</h3>
+                    <p>Framing the horizon with a simple gesture, turning the sunset into a personal connection</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 2 -->
+            <div class="card">
+                <img src="images/photo 2.jpeg" onclick="openLightbox(this.src)">
+                <div class="card-content">
+                    <h3>Silhouette Photo 2</h3>
+                    <p>Finding beauty in the smallest details, where nature meets the soft glow of twilight.</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 3 -->
+            <div class="card">
+                <img src="images/photo 3.jpeg" onclick="openLightbox(this.src)">
+                <div class="card-content">
+                    <h3>Silhouette Photo 3</h3>
+                    <p>A quiet moment of reflection, where the fading light outlines a world in transition.</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 4 -->
+            <div class="card">
+                <img src="images/photo 4.jpeg" onclick="openLightbox(this.src)">
+                <div class="card-content">
+                    <h3>Silhouette Photo 4</h3>
+                    <p>A moment of reaching for the light, where the delicate stem of a plant connects the warmth of the setting sun to the palm of a hand.</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 5 -->
+            <div class="card">
+                <img src="images/photo 5.jpeg" onclick="openLightbox(this.src)">
+                <div class="card-content">
+                    <h3>Silhouette Photo 5</h3>
+                    <p>Capturing the intersection of the everyday and the extraordinary, as city lines cut through a sky painted in deep, burning embers.</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 6 -->
+            <div class="card">
+                <img src="images/photo 6.jpeg" onclick="openLightbox(this.src)">
+                <div class="card-content">
+                    <h3>Silhouette Photo 6</h3>
+                    <p>A moment of timeless strength, where the grand silhouette of the monument stands guard over the rhythmic pulse of the ocean waves.</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 7 -->
+            <div class="card">
+                <img src="images/photo 7.jpeg" onclick="openLightbox(this.src)">
+                <div class="card-content">
+                    <h3>Silhouette Photo 7</h3>
+                    <p>Capturing the fluid grace of movement against the stillness of the evening sky.</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 8 -->
+            <div class="card">
+                <img src="images/photo 8.jpeg" onclick="openLightbox(this.src)">
+                <div class="card-content">
+                    <h3>Silhouette Photo 8</h3>
+                    <p>A shared moment of joy and unity, where distinct personalities blend into a single silhouette against the morning light.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img">
+    </div>
+
+    <footer>
+        <p>© 2026 Silhouette Photography Portfolio</p>
+    </footer>
+
+    <script>
+
+        const text = "Silhouette Photography";
+        let i = 0;
+
+        function typing() {
+            if (i < text.length) {
+                document.getElementById("typing").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, 80);
+            }
+        }
+        typing();
+
+        window.addEventListener("scroll", function () {
+            document.getElementById("navbar")
+                .classList.toggle("scrolled", window.scrollY > 50)
+        })
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show")
+                }
+            })
+        })
+
+        document.querySelectorAll(".hidden")
+            .forEach(el => observer.observe(el))
+
+        function openLightbox(src) {
+            document.getElementById("lightbox").style.display = "flex"
+            document.getElementById("lightbox-img").src = src
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").style.display = "none"
+        }
+
+    </script>
+
+</body>
+</html>
+
